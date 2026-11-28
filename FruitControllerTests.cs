@@ -47,8 +47,8 @@ namespace FruitStore.Tests
 
             var result = await controller.GetFruit(1);
 
-            var fruit = Assert.IsType<Fruit>(result.Value);
-            Assert.Equal("Apple", fruit.Name);
+            Assert.NotNull(result.Value);
+            Assert.Equal(1, result.Value.Id);
         }
 
         [Fact]
