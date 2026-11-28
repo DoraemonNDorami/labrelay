@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>FruitStore</name>
+  </assembly>
+  <members>
+    <member name="T:FruitStore.Models.Fruit">
+      <summary>
+      Represents a single fruit in the FruitStore catalogue.
+      </summary>
+    </member>
+    <member name="P:FruitStore.Models.Fruit.Id">
+      <summary>
+      Gets or sets the unique identifier of the fruit.
+      </summary>
+    </member>
+    <member name="P:FruitStore.Models.Fruit.Name">
+      <summary>
+      Gets or sets the display name of the fruit.
+      </summary>
+    </member>
+    <member name="P:FruitStore.Models.Fruit.Description">
+      <summary>
+      Gets or sets the description of the fruit.
+      </summary>
+    </member>
+    <member name="P:FruitStore.Models.Fruit.Instock">
+      <summary>
+      Gets or sets a value indicating whether the fruit is in stock.
+      </summary>
+    </member>
+    <member name="P:FruitStore.Models.Fruit.Price">
+      <summary>
+      Gets or sets the price of the fruit.
+      </summary>
+    </member>
+    <member name="P:FruitStore.Models.Fruit.Origin">
+      <summary>
+      Gets or sets the country of origin of the fruit.
+      </summary>
+    </member>
+    <member name="T:FruitStore.Models.FruitContext">
+      <summary>
+      Entity Framework Core database context for the FruitStore catalogue.
+      </summary>
+    </member>
+    <member name="M:FruitStore.Models.FruitContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{FruitStore.Models.FruitContext})">
+      <summary>
+      Initializes a new instance of the <see cref="T:FruitStore.Models.FruitContext"/> class.
+      </summary>
+      <param name="options">The options used by the context.</param>
+    </member>
+    <member name="P:FruitStore.Models.FruitContext.Fruits">
+      <summary>
+      Gets or sets the set of fruits stored by the context.
+      </summary>
+    </member>
+    <member name="M:FruitStore.Models.FruitContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+      <summary>
+      Configures the model and seeds the fruit catalogue.
+      </summary>
+      <param name="modelBuilder">The builder used to construct the model.</param>
+    </member>
+    <member name="T:FruitStore.Controllers.FruitController">
+      <summary>
+      Web API controller that exposes the fruit catalogue at api/fruit.
+      </summary>
+    </member>
+    <member name="M:FruitStore.Controllers.FruitController.#ctor(FruitStore.Models.FruitContext)">
+      <summary>
+      Initializes a new instance of the <see cref="T:FruitStore.Controllers.FruitController"/> class.
+      </summary>
+      <param name="context">The fruit database context.</param>
+    </member>
+    <member name="M:FruitStore.Controllers.FruitController.GetFruits">
+      <summary>
+      Returns every fruit in the catalogue.
+      </summary>
+      <returns>A collection of fruits.</returns>
+    </member>
+    <member name="M:FruitStore.Controllers.FruitController.GetFruit(System.Int32)">
+      <summary>
+      Returns a single fruit by its identifier, or the message "No fruit with this id" when it does not exist.
+      </summary>
+      <param name="id">The identifier of the fruit.</param>
+      <returns>The fruit, or a message when the identifier is unknown.</returns>
+    </member>
+    <member name="M:FruitStore.Controllers.FruitController.PutFruit(System.Int32,FruitStore.Models.Fruit)">
+      <summary>
+      Updates an existing fruit.
+      </summary>
+      <param name="id">The identifier of the fruit to update.</param>
+      <param name="fruit">The updated fruit.</param>
+      <returns>No content when the update succeeds.</returns>
+    </member>
+    <member name="M:FruitStore.Controllers.FruitController.PostFruit(FruitStore.Models.Fruit)">
+      <summary>
+      Adds a new fruit to the catalogue.
+      </summary>
+      <param name="fruit">The fruit to add.</param>
+      <returns>The created fruit.</returns>
+    </member>
+    <member name="M:FruitStore.Controllers.FruitController.DeleteFruit(System.Int32)">
+      <summary>
+      Deletes a fruit from the catalogue.
+      </summary>
+      <param name="id">The identifier of the fruit to delete.</param>
+      <returns>No content when the delete succeeds.</returns>
+    </member>
+    <member name="M:FruitStore.Controllers.FruitController.FruitExists(System.Int32)">
+      <summary>
+      Determines whether a fruit with the specified identifier exists.
+      </summary>
+      <param name="id">The identifier of the fruit.</param>
+      <returns>True when the fruit exists; otherwise false.</returns>
+    </member>
+  </members>
+</doc>
